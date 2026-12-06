@@ -57,7 +57,7 @@ class Alat:
         if self._sedang_dipinjam:
             return "Dipinjam"
         if self.is_rusak():
-            return "Tidak Tersedia (Rusak)
+            return "Tidak Tersedia (Rusak)"
         return "Tersedia"
         
     @classmethod
