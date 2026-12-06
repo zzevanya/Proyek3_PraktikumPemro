@@ -355,7 +355,7 @@ class MenuApp:
         print("Kondisi Alat saat dikembalikan:")
         print("1. BAIK | 2. RUSAK_RINGAN | 3. RUSAK_BERAT")
         kondisi = KondisiAlat.dari_pilihan(self._baca("Pilih Kondisi (1-3): "))
-        status = self._transaksi_repo.kembalikan(id_trx, kode_alat, kondisi)
+        status = self._transaksi_repo.kembalikan(id_trx, kode_alat, kondisi, datetime.now())
         print(f"Pengembalian alat berhasil diproses! Status transaksi: {status.value}")
 
     def tampil_transaksi(self): 

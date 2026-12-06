@@ -35,7 +35,7 @@ class Database:     #Mengelola konfigurasi, koneksi, dan pembuatan tabel databas
         conn = self.connect()
         try:
             with conn.cursor() as cur:
-            yield cur
+                yield cur
             conn.commit()
         except Exception:
             conn.rollback()
@@ -66,9 +66,9 @@ class Database:     #Mengelola konfigurasi, koneksi, dan pembuatan tabel databas
         conn = self.connect_server()
         try:
             with conn.cursor() as cur:
-            cur.execute(
-                f"CREATE DATABASE IF NOT EXISTS {self.NAMA_DATABASE} "
-                "CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci"
+                cur.execute(
+                    f"CREATE DATABASE IF NOT EXISTS {self.NAMA_DATABASE} "
+                    "CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci"
                 )
             conn.commit()
         finally:
