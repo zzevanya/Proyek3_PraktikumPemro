@@ -35,7 +35,7 @@ class Database:     #Mengelola konfigurasi, koneksi, dan pembuatan tabel databas
         conn = self.connect()
         try:
             with conn.cursor() as cur:
-            yield cur
+                yield cur
             conn.commit()
         except Exception:
             conn.rollback()
@@ -52,6 +52,9 @@ class Database:     #Mengelola konfigurasi, koneksi, dan pembuatan tabel databas
         finally:
             conn.close()
             
+    def ambil_semua(self, sql, params=()):
+        return self.kueri(sql, params)
+            
     def _baca_perintah_tabel(self): #Membaca perintah CREATE TABLE dari schema.sql.
         baris = []
         with open(self.FILE_SCHEMA, encoding="utf-8") as berkas:
@@ -66,10 +69,10 @@ class Database:     #Mengelola konfigurasi, koneksi, dan pembuatan tabel databas
         conn = self.connect_server()
         try:
             with conn.cursor() as cur:
-            cur.execute(
-                f"CREATE DATABASE IF NOT EXISTS {self.NAMA_DATABASE} "
-                "CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci"
-                )
+                cur.execute(
+                    f"CREATE DATABASE IF NOT EXISTS {self.NAMA_DATABASE} "
+                    "CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci"
+                    )
             conn.commit()
         finally:
             conn.close()
